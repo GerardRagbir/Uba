@@ -1,10 +1,23 @@
-# main.py - UBA taxi booking console app
+# ============================================================
+# STOP 4 of 4 - main.py - the console app: menus, questions and rules
+# You came from: storage.py           This is the last stop.
+# ============================================================
 # Run with: python3 main.py
+#
+# This is the longest file, but it is five short parts. Read it from the
+# BOTTOM: start at run(), follow it into one menu, and from the menu into
+# the functions that menu calls.
+#
+# NOTICE: almost every function that changes something has the same four
+# steps, from section 6 of the README: ask, check, change, save.
 
 import storage
 from models import Pax, Driver, Vehicle, Destination, Booking
 
 # everything is loaded from the text files once, when the app starts
+# NOTICE: these four lists sit outside every function, so every function
+# below can use them. From here on the app works with the lists, and the
+# files are only written to when a list changes.
 users = storage.load_users()
 vehicles = storage.load_vehicles()
 destinations = storage.load_destinations()
@@ -20,11 +33,17 @@ def ask(prompt):
 
 def ask_number(prompt):
     # returns a whole number, or -1 if the user did not type one
+    # NOTICE: int("abc") would crash the app. isdigit() checks first, and
+    # -1 is our signal for "not a number", since no menu or list uses -1.
     answer = ask(prompt)
     if answer.isdigit():
         return int(answer)
     return -1
 
+
+# NOTICE: each find_... function returns the object, or None when there is
+# no match. The functions that call them always check for None before
+# using the answer.
 
 def find_user(username):
     for user in users:
@@ -60,6 +79,7 @@ def choose_destination(prompt):
     # returns a Destination, or None if the choice was not valid
     choice = ask_number(prompt)
     if choice >= 1 and choice <= len(destinations):
+        # the user counts from 1 but a list counts from 0, so take 1 away
         return destinations[choice - 1]
     return None
 
@@ -70,6 +90,10 @@ def login():
     username = ask("Username: ")
     password = ask("Password: ")
     user = find_user(username)
+    # NOTICE: the order matters. If user is None, Python stops at "and" and
+    # never tries None.check_password(), which would crash.
+    # NOTICE: the same message is given for a wrong username and a wrong
+    # password, so a stranger cannot find out which usernames exist.
     if user is not None and user.check_password(password):
         print("\nWelcome, " + user.name + "!")
         return user
@@ -79,14 +103,18 @@ def login():
 
 def register_pax():
     print("\n--- Register as a passenger ---")
+    # NOTICE: the four steps. Step 1, ask.
     username = ask("Choose a username: ")
+    # step 2: check, and stop with a message if something is wrong
     if username == "" or find_user(username) is not None:
         print("That username is blank or already taken.")
         return
     password = ask("Choose a password: ")
     name = ask("Full name: ")
     phone = ask("Phone number: ")
+    # step 3: change the list
     users.append(Pax(username, password, name, phone))
+    # step 4: save the list to its file, and tell the user
     storage.save_all(storage.USERS_FILE, users)
     print("Account created. You can now log in.")
 
@@ -104,6 +132,9 @@ def book_ride(pax):
         print("Pickup and destination cannot be the same.")
         return
 
+    # NOTICE: the booking copies the fare instead of pointing at the
+    # destination. If an admin changes a fare later, old bookings keep the
+    # price that was agreed.
     booking_id = len(bookings) + 1
     booking = Booking(booking_id, pax.username, pickup.name, destination.name,
                       destination.fare, "pending", "none")
@@ -123,6 +154,8 @@ def show_pax_bookings(pax):
 def cancel_booking(pax):
     show_pax_bookings(pax)
     booking = find_booking(ask_number("Booking number to cancel: "))
+    # NOTICE: the second half stops a passenger cancelling somebody else's
+    # booking by typing its number.
     if booking is None or booking.pax_username != pax.username:
         print("Booking not found.")
         return
@@ -135,6 +168,9 @@ def cancel_booking(pax):
 
 
 def pax_menu(pax):
+    # NOTICE: while True repeats the menu for ever. The only way out is the
+    # return under choice "0", which ends this function and drops back
+    # into run(). That is all "logging out" is.
     while True:
         print("\n=== Passenger menu ===")
         print("1. View destinations and fares")
@@ -183,6 +219,8 @@ def accept_booking(driver):
     if booking is None or booking.status != "pending":
         print("That is not a pending booking.")
         return
+    # NOTICE: booking is not a copy. It is the very object that sits in the
+    # bookings list, so changing it here changes it in the list too.
     booking.status = "accepted"
     booking.driver_username = driver.username
     storage.save_all(storage.BOOKINGS_FILE, bookings)
@@ -234,6 +272,9 @@ def driver_menu(driver):
 
 
 # ---------- admin pages ----------
+# NOTICE: nothing in these functions checks that the user is an admin. They
+# are safe only because admin_menu is the one place that calls them, and
+# run() only opens admin_menu for an admin.
 
 def show_users():
     print("\n--- Users ---")
@@ -273,6 +314,8 @@ def add_vehicle():
     seats = ask_number("Number of seats: ")
     driver_username = ask("Driver's username: ")
 
+    # NOTICE: all the questions are asked first, then all the checks are
+    # made. seats < 1 also catches the -1 that ask_number gives for "abc".
     driver = find_user(driver_username)
     if plate == "" or seats < 1:
         print("Plate or seats not valid.")
@@ -346,6 +389,8 @@ def admin_menu(admin):
 # ---------- start of the app ----------
 
 def run():
+    # START READING HERE. This loop is the whole app: show the first menu,
+    # do what was chosen, and show the menu again.
     while True:
         print("\n=== UBA Taxi Booking ===")
         print("1. Log in")
@@ -371,5 +416,14 @@ def run():
             print("Invalid choice.")
 
 
+# this line means "only start the app when this file is the one being run"
 if __name__ == "__main__":
     run()
+
+# TRY: in ask(), remove the .replace("|", "") and register a passenger whose
+#      name is  Jo|Ann . Open data/users.txt and count the fields on that
+#      line. Then run the app again. (Delete the line afterwards.)
+# TRY: book a ride, then cancel it. Which function gave the booking its
+#      number, and what will the next booking's number be?
+# TRY: log in as kwame and accept two bookings without completing the
+#      first. Should that be allowed? Which function would you change?
