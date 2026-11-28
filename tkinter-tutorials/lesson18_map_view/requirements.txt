@@ -1,0 +1,14 @@
+# requirements.txt - the libraries this app needs that do NOT come with Python
+#
+# Install everything listed here with:
+#     python -m pip install -r requirements.txt       Windows
+#     python3 -m pip install -r requirements.txt      Mac and Linux
+#
+# For seventeen lessons this app needed nothing but Python. tkinter and
+# sqlite3 both come with it. The map is the first thing that does not.
+#
+# tkintermapview draws a map inside a tkinter window. Installing it also
+# installs the libraries IT needs (Pillow for pictures, requests for
+# fetching the map from the internet). pip works that out for you.
+
+tkintermapview

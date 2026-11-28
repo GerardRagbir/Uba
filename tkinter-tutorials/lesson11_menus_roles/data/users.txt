@@ -1,0 +1,4 @@
+admin|admin|admin123|Site Admin|
+driver|kwame|drive123|Kwame Joseph|HDK 2210
+driver|shiva|drive123|Shiva Maharaj|HCZ 7734
+customer|gerard|pax123|Gerard Ragbir|868-555-0142
