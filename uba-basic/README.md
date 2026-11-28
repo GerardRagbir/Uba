@@ -23,10 +23,13 @@ You only need Python 3. There is nothing to install.
 From inside the `uba-basic` folder:
 
 ```
-python3 main.py
+python main.py            Windows
+python3 main.py           Mac and Linux
 ```
 
-On some Windows computers the command is `python main.py` instead.
+Most of you are on Windows, so commands in this guide are shown for Windows
+first. Nearly always the only difference is that first word. On Windows, `py`
+also works in place of `python`.
 
 The app shows a menu and waits for you. Type the number of your choice and
 press Enter. Choose `0` to log out, and `0` again to exit.
@@ -417,7 +420,7 @@ Look at the last two rows. `pax_page.py` is inside `gui`, but it still says
 work because the starting point is `main.py`'s folder.
 
 It follows that **you always run `main.py`**, never a file inside the folder.
-If you try `python3 gui/session.py`, the starting point becomes the `gui`
+If you try `python gui/session.py`, the starting point becomes the `gui`
 folder, and you get `No module named 'storage'` even though nothing in the
 code is wrong.
 
@@ -461,9 +464,15 @@ If you still see `No module named 'nicegui'` after installing it:
   the same command you run with:
 
   ```
-  python3 -m pip install nicegui
+  python -m pip install nicegui        Windows
+  python main.py
+
+  python3 -m pip install nicegui       Mac and Linux
   python3 main.py
   ```
+
+  The `uba-tkinter` guide explains `pip`, `pip3`, `pip freeze` and virtual
+  environments in full, in its section 1.
 
 - Your editor may be using a different Python from your terminal. In VS Code,
   look at the Python version in the bottom right corner and click it to choose.
@@ -547,8 +556,8 @@ An **absolute path** is the full address, starting from the very top of the
 disk. It means the same thing wherever you are:
 
 ```
-/Users/gerard/Desktop/CTS-2026/uba-basic/data/users.txt      Mac and Linux
 C:\Users\gerard\Desktop\CTS-2026\uba-basic\data\users.txt    Windows
+/Users/gerard/Desktop/CTS-2026/uba-basic/data/users.txt      Mac and Linux
 ```
 
 A **relative path** is directions from where you are standing now:
@@ -566,8 +575,8 @@ folder the code file is in. So this line:
 file = open("data/users.txt", "r")
 ```
 
-works when you run `python3 main.py` from inside `uba-basic`, and gives
-`FileNotFoundError` when you run `python3 uba-basic/main.py` from the folder
+works when you run `python main.py` from inside `uba-basic`, and gives
+`FileNotFoundError` when you run `python uba-basic/main.py` from the folder
 above, although not one character of the code changed. If you are ever
 unsure where you are standing, ask:
 
@@ -580,7 +589,7 @@ Neither kind is the answer on its own:
 
 | | Good | Bad |
 |---|---|---|
-| Absolute, typed into the code | Always points at the same place. | Only works on **your** computer. Nobody else has a folder called `/Users/gerard`. |
+| Absolute, typed into the code | Always points at the same place. | Only works on **your** computer. Nobody else has a folder called `C:\Users\gerard`. |
 | Relative, typed into the code | Works on any computer. | Only works when run from the right folder. |
 
 What we want is a path that starts from **the code file itself**. Python

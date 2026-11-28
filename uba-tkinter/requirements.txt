@@ -1,0 +1,19 @@
+# requirements.txt - the libraries this app needs that do NOT come with Python
+#
+# Install everything listed here with:
+#     python -m pip install -r requirements.txt       Windows
+#     python3 -m pip install -r requirements.txt      Mac and Linux
+#
+# This app's only dependency is tkinter, and tkinter is part of Python's
+# standard library. It cannot be installed with pip, so it must NOT be
+# listed here: a line saying "tkinter" would make the command above fail.
+# If "python -m tkinter" does not open a test window, see section 1 of
+# README.md for how to add it to your Python.
+#
+# So there is nothing below this line, and the command above installs
+# nothing. The file is here so that the first step is the same for every
+# project you meet: look for requirements.txt and install from it.
+#
+# When a version of this app needs a library from outside Python, it gets
+# a line of its own here. uba-gui, for example, would have:
+#     nicegui

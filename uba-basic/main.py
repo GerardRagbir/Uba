@@ -2,7 +2,7 @@
 # STOP 4 of 4 - main.py - the console app: menus, questions and rules
 # You came from: storage.py           This is the last stop.
 # ============================================================
-# Run with: python3 main.py
+# Run with: python main.py     (python3 main.py on Mac and Linux)
 #
 # This is the longest file, but it is five short parts. Read it from the
 # BOTTOM: start at run(), follow it into one menu, and from the menu into
