@@ -1,7 +1,5 @@
 # UBA Taxi Booking - tkinter version
 
-A note from your lecturer. Read this first, then follow the trail through the code.
-
 In `uba-basic` we built a taxi booking app that runs in the terminal. In this
 folder we take that same app and give it windows, buttons and text boxes,
 using **tkinter**, the GUI toolkit that comes with Python.
